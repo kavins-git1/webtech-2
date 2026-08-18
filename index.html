@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- 
+        Scenario 2: Digitized Student Admission Portal 
+        Demonstrating: HTML5 Form Elements, Input Types, Media Elements (Image, Video, Audio),
+        CSS3 Selectors, Box Model Demonstration, & Responsive Layout.
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Institute of Technology | Digital Student Admission Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header Section with College Logo and Navigation -->
+    <header id="main-header" class="portal-header">
+        <div class="container header-flex">
+            <div class="logo-area">
+                <div class="seal">AIT</div>
+                <div>
+                    <h1>Apex Institute of Technology</h1>
+                    <p>Accredited Digital Admission System • Academic Year 2026-2027</p>
+                </div>
+            </div>
+            <span class="admission-status">Admissions Open</span>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <div class="container layout-wrapper">
+
+        <!-- Sidebar / Media & Information Section -->
+        <aside class="media-sidebar">
+            
+            <!-- Media Element 1: Banner Image using SVG SVG-data fallback -->
+            <div class="card media-card">
+                <h3>Campus Overview</h3>
+                <div class="image-wrapper">
+                    <!-- SVG Image placeholder for offline reliability -->
+                    <svg viewBox="0 0 400 200" class="banner-svg">
+                        <rect width="400" height="200" fill="#1e293b"/>
+                        <circle cx="200" cy="80" r="45" fill="#3b82f6" opacity="0.8"/>
+                        <path d="M 50 180 L 150 100 L 250 180" stroke="#60a5fa" stroke-width="4" fill="none"/>
+                        <path d="M 180 180 L 280 110 L 380 180" stroke="#34d399" stroke-width="4" fill="none"/>
+                        <text x="200" y="150" fill="#ffffff" font-size="18" font-weight="bold" text-anchor="middle" font-family="sans-serif">APEX CAMPUS</text>
+                    </svg>
+                </div>
+                <p class="media-caption">State-of-the-art Research Labs & Library Infrastructure.</p>
+            </div>
+
+            <!-- Media Element 2: HTML5 Video Element -->
+            <div class="card media-card">
+                <h3>Campus Tour & Guide</h3>
+                <div class="video-wrapper">
+                    <video controls poster="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='220'><rect width='400' height='220' fill='%230f172a'/><text x='50%' y='50%' fill='%2394a3b8' text-anchor='middle' font-size='16'>Click Play to Watch Tour</text></svg>">
+                        <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+                        Your browser does not support HTML5 video streaming.
+                    </video>
+                </div>
+                <p class="media-caption">Watch our 2-minute introductory virtual orientation.</p>
+            </div>
+
+            <!-- Media Element 3: HTML5 Audio Element -->
+            <div class="card media-card">
+                <h3>Audio Instruction Guide</h3>
+                <div class="audio-wrapper">
+                    <audio controls>
+                        <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3" type="audio/mpeg">
+                        Your browser does not support HTML5 audio player.
+                    </audio>
+                </div>
+                <p class="media-caption">Listen to step-by-step guidance for filling the form.</p>
+            </div>
+
+            <!-- Interactive CSS Box Model Demonstrator Box -->
+            
+
+        </aside>
+
+        <!-- Main Form Section -->
+        <main class="form-container">
+            <section class="card form-card">
+                <div class="form-header">
+                    <h2>Student Application Form</h2>
+                    <p>Please complete all required fields accurately. (* indicates mandatory)</p>
+                </div>
+
+                <!-- HTML5 Form with action & novalidate off for standard HTML5 validation -->
+                <form id="admissionForm" action="#" method="POST" class="admission-form" enctype="multipart/form-data">
+
+                    <!-- Fieldset 1: Personal Details -->
+                    <fieldset class="form-fieldset">
+                        <legend class="fieldset-legend">1. Personal Information</legend>
+                        
+                        <div class="form-row grid-2">
+                            <!-- Text Input with pattern & required -->
+                            <div class="form-group">
+                                <label for="fullName">Full Name *</label>
+                                <input type="text" id="fullName" name="fullName" placeholder="e.g. Rahul Sharma" required minlength="3">
+                            </div>
+                            <!-- Date Input -->
+                            <div class="form-group">
+                                <label for="dob">Date of Birth *</label>
+                                <input type="date" id="dob" name="dob" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row grid-2">
+                            <!-- Email Input -->
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" placeholder="rahul@example.com" required>
+                            </div>
+                            <!-- Telephone Input -->
+                            <div class="form-group">
+                                <label for="phone">Mobile Number *</label>
+                                <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row grid-2">
+                            <!-- Radio Buttons for Gender -->
+                            <div class="form-group">
+                                <label>Gender *</label>
+                                <div class="radio-group">
+                                    <label class="radio-label">
+                                        <input type="radio" name="gender" value="male" required> Male
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="gender" value="female"> Female
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="gender" value="other"> Other
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Select Dropdown -->
+                            <div class="form-group">
+                                <label for="nationality">Nationality *</label>
+                                <select id="nationality" name="nationality" required>
+                                    <option value="" disabled selected>Select Nationality</option>
+                                    <option value="Indian">Indian</option>
+                                    <option value="NRI">NRI / International</option>
+                                </select>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Fieldset 2: Academic Program Selection -->
+                    <fieldset class="form-fieldset">
+                        <legend class="fieldset-legend">2. Academic Preferences</legend>
+
+                        <div class="form-row grid-2">
+                            <!-- Select Dropdown -->
+                            <div class="form-group">
+                                <label for="degree">Desired Program *</label>
+                                <select id="degree" name="degree" required>
+                                    <option value="" disabled selected>Choose Degree Program</option>
+                                    <option value="BTech-CSE">B.Tech - Computer Science & Engineering</option>
+                                    <option value="BTech-AI">B.Tech - Artificial Intelligence & ML</option>
+                                    <option value="BTech-ECE">B.Tech - Electronics & Communication</option>
+                                    <option value="BCA">BCA - Bachelor of Computer Applications</option>
+                                </select>
+                            </div>
+
+                            <!-- Number Input with min/max -->
+                            <div class="form-group">
+                                <label for="marks12">12th Grade / HSC Percentage (%) *</label>
+                                <input type="number" id="marks12" name="marks12" min="50" max="100" step="0.1" placeholder="e.g. 88.5" required>
+                            </div>
+                        </div>
+
+                        <!-- Datalist example for Entrance Exam Selection -->
+                        <div class="form-group">
+                            <label for="entranceExam">Entrance Exam Passed (Optional)</label>
+                            <input type="text" id="entranceExam" name="entranceExam" list="examList" placeholder="Type or select exam...">
+                            <datalist id="examList">
+                                <option value="JEE Main">
+                                <option value="JEE Advanced">
+                                <option value="State CET">
+                                <option value="Apex University Aptitude Test (AUAT)">
+                            </datalist>
+                        </div>
+                    </fieldset>
+
+                    <!-- Fieldset 3: Documents & Address -->
+                    <fieldset class="form-fieldset">
+                        <legend class="fieldset-legend">3. Document Upload & Address</legend>
+
+                        <!-- File Input -->
+                        <div class="form-group">
+                            <label for="passportPhoto">Upload Passport Photo (JPG/PNG, Max 2MB) *</label>
+                            <input type="file" id="passportPhoto" name="passportPhoto" accept="image/png, image/jpeg" required>
+                        </div>
+
+                        <!-- Textarea Input -->
+                        <div class="form-group">
+                            <label for="address">Permanent Address *</label>
+                            <textarea id="address" name="address" rows="3" placeholder="Enter complete postal address..." required></textarea>
+                        </div>
+
+                        <!-- Checkbox Elements -->
+                        <div class="form-group checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="hostelNeeded" name="hostelNeeded" value="yes">
+                                Require Campus Hostel Accommodation
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="terms" name="terms" required>
+                                I confirm that all information provided is accurate and truthful *
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <!-- Form Action Buttons -->
+                    <div class="form-actions">
+                        <button type="reset" class="btn btn-secondary">Reset Form</button>
+                        <button type="submit" class="btn btn-primary">Submit Application</button>
+                    </div>
+
+                </form>
+
+                <!-- Feedback Banner for Submission -->
+                <div id="submissionMessage" class="submission-banner hidden">
+                    <span class="success-icon">✓</span>
+                    <div>
+                        <h4>Application Submitted Successfully!</h4>
+                        <p id="summaryText">Your Application ID is <strong id="appIdVal">#AIT-2026-9912</strong>. A confirmation email has been dispatched.</p>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <footer class="portal-footer">
+        <div class="container">
+            <p>&copy; 2026 Apex Institute of Technology. All Rights Reserved. | Digital Admission Portal</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>

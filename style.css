@@ -1,0 +1,426 @@
+/*
+==========================================================================
+   Scenario 2: Student Admission Portal Stylesheet
+   Demonstrating:
+   1. Advanced CSS3 Selectors (Attribute, Pseudo-classes, Pseudo-elements)
+   2. Explicit CSS Box Model Visualizer & Calculations
+   3. Modern Responsive UI with CSS Grid & Flexbox
+==========================================================================
+*/
+
+/* -----------------------------------------------------------------------
+   1. DESIGN TOKENS & VARIABLE DECLARATIONS
+   ----------------------------------------------------------------------- */
+:root {
+    --primary-color: #0f172a;       /* Slate Dark Navy */
+    --accent-color: #0284c7;        /* Sky Blue Accent */
+    --accent-hover: #0369a1;        /* Darker Blue Hover */
+    --success-color: #16a34a;       /* Green Success */
+    --bg-page: #f1f5f9;             /* Cool Gray Page BG */
+    --bg-card: #ffffff;             /* White Card Background */
+    --text-primary: #1e293b;        /* Slate Text */
+    --text-muted: #64748b;          /* Muted Slate Text */
+    --border-color: #cbd5e1;        /* Form Border Color */
+    --border-focus: #0284c7;        /* Focused Input Border */
+    --valid-color: #22c55e;         /* Valid Input Green */
+    --invalid-color: #ef4444;       /* Invalid Input Red */
+
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* -----------------------------------------------------------------------
+   2. BOX MODEL RESET & GLOBAL BASE STYLES
+   Using universal selector to enforce border-box sizing across elements.
+   ----------------------------------------------------------------------- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    line-height: 1.5;
+    padding-bottom: 2rem;
+}
+
+.container {
+    width: 92%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* -----------------------------------------------------------------------
+   3. HEADER STYLING (ID SELECTOR & FLEXBOX)
+   ----------------------------------------------------------------------- */
+#main-header {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    padding: 1.5rem 0;
+    border-bottom: 4px solid var(--accent-color);
+    box-shadow: var(--shadow-card);
+}
+
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.seal {
+    width: 50px;
+    height: 50px;
+    background-color: var(--accent-color);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.2);
+}
+
+.logo-area h1 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.logo-area p {
+    font-size: 0.8rem;
+    color: #94a3b8;
+}
+
+.admission-status {
+    background-color: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
+    border: 1px solid rgba(74, 222, 128, 0.3);
+    padding: 0.35rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* -----------------------------------------------------------------------
+   4. RESPONSIVE MAIN LAYOUT (CSS GRID)
+   ----------------------------------------------------------------------- */
+.layout-wrapper {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+/* Card Utility Class */
+.card {
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    border: 1px solid #e2e8f0;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 1.5rem;
+}
+
+/* Sidebar Media Elements */
+.media-sidebar .media-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.8rem;
+    color: var(--primary-color);
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 0.4rem;
+}
+
+.banner-svg {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+}
+
+.video-wrapper video,
+.audio-wrapper audio {
+    width: 100%;
+    border-radius: var(--radius-sm);
+    outline: none;
+}
+
+.media-caption {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.6rem;
+}
+
+/* -----------------------------------------------------------------------
+   5. CSS3 BOX MODEL DEMONSTRATION SECTION
+   Demonstrates margin -> border -> padding -> content relationships visually.
+   ----------------------------------------------------------------------- */
+.box-model-card {
+    background: #f8fafc;
+    border: 1px dashed var(--accent-color);
+}
+
+.box-model-margin {
+    background-color: #ffedd5; /* Margin Visual Color (Orange Tint) */
+    border: 2px dashed #f97316;
+    padding: 15px;
+    margin-top: 1rem;
+    position: relative;
+    border-radius: 8px;
+}
+
+.box-model-border {
+    background-color: #fef08a; /* Border Visual Color (Yellow Tint) */
+    border: 3px solid #ca8a04;
+    padding: 15px;
+    position: relative;
+}
+
+.box-model-padding {
+    background-color: #dcfce7; /* Padding Visual Color (Green Tint) */
+    border: 1px dashed #16a34a;
+    padding: 15px;
+    position: relative;
+}
+
+.box-model-content {
+    background-color: #dbeafe; /* Content Visual Color (Blue Tint) */
+    border: 1px solid #2563eb;
+    padding: 12px;
+    text-align: center;
+    color: #1e40af;
+}
+
+.box-tag {
+    position: absolute;
+    top: 2px;
+    left: 4px;
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #475569;
+}
+
+/* -----------------------------------------------------------------------
+   6. FORM STYLING & ATTRIBUTE SELECTORS
+   ----------------------------------------------------------------------- */
+.form-card {
+    padding: 2.2rem;
+}
+
+.form-header {
+    margin-bottom: 2rem;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 1rem;
+}
+
+.form-header h2 {
+    font-size: 1.6rem;
+    color: var(--primary-color);
+}
+
+.form-header p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* Fieldset & Legend Styling */
+.form-fieldset {
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius-sm);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    background-color: #fafafa;
+}
+
+.fieldset-legend {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    padding: 0 0.6rem;
+}
+
+/* Grid Layout inside Form Rows */
+.form-row {
+    display: grid;
+    gap: 1.2rem;
+    margin-bottom: 1.2rem;
+}
+
+.grid-2 {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.form-group label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* 
+   ATTRIBUTE SELECTORS & PSEUDO-CLASSES
+   Targeting inputs by type and state.
+*/
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="number"],
+input[type="file"],
+select,
+textarea {
+    width: 100%;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 0.92rem;
+    background-color: #ffffff;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Input Focus Pseudo-class */
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+/* Input Valid / Invalid Pseudo-classes for HTML5 Feedback */
+input:not(:placeholder-shown):valid {
+    border-color: var(--valid-color);
+}
+
+/* Radio & Checkbox Container Styling */
+.radio-group,
+.checkbox-group {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 0.3rem;
+}
+
+.radio-label,
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.88rem;
+    cursor: pointer;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent-color);
+}
+
+/* -----------------------------------------------------------------------
+   7. BUTTON STYLING & HOVER PSEUDO-CLASSES
+   ----------------------------------------------------------------------- */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.btn {
+    padding: 0.75rem 1.6rem;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+}
+
+.btn-secondary {
+    background-color: #e2e8f0;
+    color: #475569;
+}
+
+.btn-secondary:hover {
+    background-color: #cbd5e1;
+}
+
+/* Submission Banner Notification */
+.submission-banner {
+    background-color: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    padding: 1.2rem;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.submission-banner.hidden {
+    display: none;
+}
+
+.success-icon {
+    width: 36px;
+    height: 36px;
+    background-color: #22c55e;
+    color: #ffffff;
+    font-weight: 800;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Footer Styling */
+.portal-footer {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #cbd5e1;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* -----------------------------------------------------------------------
+   8. MEDIA QUERIES FOR RESPONSIVE USER INTERFACE
+   ----------------------------------------------------------------------- */
+@media (max-width: 900px) {
+    .layout-wrapper {
+        grid-template-columns: 1fr;
+    }
+}
